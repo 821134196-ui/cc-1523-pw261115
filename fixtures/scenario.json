@@ -1,0 +1,839 @@
+{
+  "base_time": 1796688000000,
+  "service_id": "svc-checkout",
+  "maintenance_delay_ms": 600000,
+  "monitors": [
+    {
+      "monitor_id": "mon-eu",
+      "label": "EU monitor",
+      "utc_offset_ms": 0,
+      "clock_skew_ms": 0,
+      "heartbeat_interval_s": 60,
+      "notes": "primary/backup pair; UTC; 60s heartbeat"
+    },
+    {
+      "monitor_id": "mon-apac",
+      "label": "APAC monitor",
+      "utc_offset_ms": 28800000,
+      "clock_skew_ms": 240000,
+      "heartbeat_interval_s": 90,
+      "notes": "local clock is UTC+8 plus 4 min drift; 90s heartbeat"
+    }
+  ],
+  "instances": [
+    {
+      "instance_id": "i-01",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "member",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    },
+    {
+      "instance_id": "i-02",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "member",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    },
+    {
+      "instance_id": "i-03",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "member",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    },
+    {
+      "instance_id": "i-04",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "member",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    },
+    {
+      "instance_id": "i-05",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "member",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    },
+    {
+      "instance_id": "svc-main-01",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "primary",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    },
+    {
+      "instance_id": "svc-main-02",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "replica",
+      "monitors": [
+        "mon-eu",
+        "mon-apac"
+      ]
+    }
+  ],
+  "maintenance": [
+    {
+      "instance_id": "i-01",
+      "window": {
+        "window_type": "maintenance",
+        "start": 1796688000000,
+        "until": 1796698800000,
+        "label": "group maintenance"
+      }
+    },
+    {
+      "instance_id": "i-02",
+      "window": {
+        "window_type": "maintenance",
+        "start": 1796688000000,
+        "until": 1796698800000,
+        "label": "group maintenance"
+      }
+    },
+    {
+      "instance_id": "i-03",
+      "window": {
+        "window_type": "maintenance",
+        "start": 1796688000000,
+        "until": 1796694600000,
+        "label": "part 1"
+      }
+    },
+    {
+      "instance_id": "i-03",
+      "window": {
+        "window_type": "maintenance",
+        "start": 1796695800000,
+        "until": 1796698800000,
+        "label": "part 2 (20 min gap)"
+      }
+    },
+    {
+      "instance_id": "i-04",
+      "window": {
+        "window_type": "maintenance",
+        "start": 1796688000000,
+        "until": 1796698800000,
+        "label": "group maintenance"
+      }
+    },
+    {
+      "instance_id": "i-05",
+      "window": {
+        "window_type": "maintenance",
+        "start": 1796688000000,
+        "until": null,
+        "label": "still reported as running"
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "ev-01",
+      "monitor_id": "mon-eu",
+      "local_ts": 1796690400000,
+      "event_type": "maintenance_progress",
+      "instance_id": "i-01",
+      "detail": {
+        "step": "pods drained"
+      }
+    },
+    {
+      "event_id": "ev-02",
+      "monitor_id": "mon-apac",
+      "local_ts": 1796719560000,
+      "event_type": "maintenance_progress",
+      "instance_id": "i-02",
+      "detail": {
+        "step": "pods drained"
+      }
+    },
+    {
+      "event_id": "ev-03",
+      "monitor_id": "mon-eu",
+      "local_ts": 1796696400000,
+      "event_type": "maintenance_progress",
+      "instance_id": "i-04",
+      "detail": {
+        "step": "smoke test"
+      }
+    },
+    {
+      "event_id": "ev-04",
+      "monitor_id": "mon-apac",
+      "local_ts": 1796724300000,
+      "event_type": "maintenance_progress",
+      "instance_id": "i-05",
+      "detail": {
+        "step": "still running"
+      }
+    },
+    {
+      "event_id": "ev-05",
+      "monitor_id": "mon-apac",
+      "local_ts": 1796693400000,
+      "event_type": "maintenance_progress",
+      "instance_id": "i-03",
+      "detail": {
+        "step": "verify"
+      }
+    },
+    {
+      "event_id": "ev-06",
+      "monitor_id": "mon-eu",
+      "local_ts": 1796694960000,
+      "event_type": "maintenance_progress",
+      "instance_id": "i-03",
+      "detail": {
+        "step": "window split"
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "a-der-01",
+      "alert_key": "derived/i-01",
+      "alertname": "DerivedAlertOnSilencedInstance",
+      "class": "derived",
+      "status": "active",
+      "fired_at": 1796689800000,
+      "instance_id": "i-01",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "rule_ids": [
+        "derived-on-silenced"
+      ],
+      "monitor_id": "mon-eu",
+      "resolved_at": 1796690700000
+    },
+    {
+      "alert_id": "a-der-02",
+      "alert_key": "derived/i-02",
+      "alertname": "DerivedAlertOnSilencedInstance",
+      "class": "derived",
+      "status": "active",
+      "fired_at": 1796692200000,
+      "instance_id": "i-02",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "rule_ids": [
+        "derived-on-silenced"
+      ],
+      "monitor_id": "mon-apac",
+      "resolved_at": 1796693100000
+    },
+    {
+      "alert_id": "a-der-03",
+      "alert_key": "derived/i-04",
+      "alertname": "DerivedAlertOnSilencedInstance",
+      "class": "derived",
+      "status": "active",
+      "fired_at": 1796697600000,
+      "instance_id": "i-04",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "rule_ids": [
+        "derived-on-silenced"
+      ],
+      "monitor_id": "mon-eu",
+      "resolved_at": 1796698200000
+    },
+    {
+      "alert_id": "a-gap-03",
+      "alert_key": "derived/i-03",
+      "alertname": "DerivedAlertOnSilencedInstance",
+      "class": "derived",
+      "status": "active",
+      "fired_at": 1796695140000,
+      "instance_id": "i-03",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "rule_ids": [
+        "derived-on-silenced"
+      ],
+      "monitor_id": "mon-eu"
+    },
+    {
+      "alert_id": "a-avail-01",
+      "alert_key": "avail/svc-main-01",
+      "alertname": "ServiceAvailabilityDown",
+      "class": "availability",
+      "status": "active",
+      "fired_at": 1796692800000,
+      "instance_id": "svc-main-01",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "primary",
+      "rule_ids": [
+        "availability"
+      ],
+      "monitor_id": "mon-eu",
+      "resolved_at": 1796693700000
+    },
+    {
+      "alert_id": "a-avail-02",
+      "alert_key": "avail/svc-main-02",
+      "alertname": "ServiceAvailabilityDegraded",
+      "class": "availability",
+      "status": "active",
+      "fired_at": 1796697000000,
+      "instance_id": "svc-main-02",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "role": "replica",
+      "rule_ids": [
+        "availability"
+      ],
+      "monitor_id": "mon-apac"
+    },
+    {
+      "alert_id": "a-residual-02",
+      "alert_key": "derived/i-02-late",
+      "alertname": "DerivedAlertOnSilencedInstance",
+      "class": "derived",
+      "status": "active",
+      "fired_at": 1796702400000,
+      "instance_id": "i-02",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "rule_ids": [
+        "derived-on-silenced"
+      ],
+      "monitor_id": "mon-apac"
+    },
+    {
+      "alert_id": "a-open-05",
+      "alert_key": "derived/i-05",
+      "alertname": "DerivedAlertOnSilencedInstance",
+      "class": "derived",
+      "status": "active",
+      "fired_at": 1796695500000,
+      "instance_id": "i-05",
+      "service_id": "svc-checkout",
+      "zone": "eu-west",
+      "rule_ids": [
+        "derived-on-silenced"
+      ],
+      "monitor_id": "mon-eu"
+    }
+  ],
+  "silences": [
+    {
+      "rule_id": "group-eu-1",
+      "monitor_id": "mon-eu",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "zone",
+      "zone": "eu-west",
+      "instance_id": null,
+      "service_id": null,
+      "starts_at": 1796688600000,
+      "ends_at": 1796706600000,
+      "created_by": "maint-bot",
+      "created_at": 1796688300000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "group-apac-1",
+      "monitor_id": "mon-apac",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "zone",
+      "zone": "eu-west",
+      "instance_id": null,
+      "service_id": null,
+      "starts_at": 1796688360000,
+      "ends_at": 1796706360000,
+      "created_by": "maint-bot",
+      "created_at": 1796688300000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "pt-i01-1",
+      "monitor_id": "mon-eu",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "instance",
+      "zone": null,
+      "instance_id": "i-01",
+      "service_id": null,
+      "starts_at": 1796688900000,
+      "ends_at": 1796691600000,
+      "created_by": "maint-bot",
+      "created_at": 1796688900000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "pt-i01-2",
+      "monitor_id": "mon-eu",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "instance",
+      "zone": null,
+      "instance_id": "i-01",
+      "service_id": null,
+      "starts_at": 1796691600000,
+      "ends_at": 1796695200000,
+      "created_by": "maint-bot",
+      "created_at": 1796691540000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "pt-i05-1",
+      "monitor_id": "mon-eu",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "instance",
+      "zone": null,
+      "instance_id": "i-05",
+      "service_id": null,
+      "starts_at": 1796698800000,
+      "ends_at": 1796702400000,
+      "created_by": "maint-bot",
+      "created_at": 1796698740000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "pt-i05-2",
+      "monitor_id": "mon-eu",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "instance",
+      "zone": null,
+      "instance_id": "i-05",
+      "service_id": null,
+      "starts_at": 1796702400000,
+      "ends_at": 1796706000000,
+      "created_by": "maint-bot",
+      "created_at": 1796702340000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "pt-i05-tail",
+      "monitor_id": "mon-eu",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "instance",
+      "zone": null,
+      "instance_id": "i-05",
+      "service_id": null,
+      "starts_at": 1796706000000,
+      "ends_at": 1796709600000,
+      "created_by": "maint-bot",
+      "created_at": 1796705940000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ]
+      }
+    },
+    {
+      "rule_id": "pt-i02-apac",
+      "monitor_id": "mon-apac",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "scope": "instance",
+      "zone": null,
+      "instance_id": "i-02",
+      "service_id": null,
+      "starts_at": 1796688960000,
+      "ends_at": 1796704200000,
+      "created_by": "maint-bot",
+      "created_at": 1796717880000,
+      "match": {
+        "rule_ids": [
+          "derived-on-silenced"
+        ],
+        "note": "orphaned by lost revoke"
+      }
+    },
+    {
+      "rule_id": "bad-avail-silence",
+      "monitor_id": "mon-eu",
+      "names": [
+        "ServiceAvailabilityDown",
+        "ServiceAvailabilityDegraded"
+      ],
+      "scope": "zone",
+      "zone": "eu-west",
+      "instance_id": null,
+      "service_id": null,
+      "starts_at": 1796691600000,
+      "ends_at": 1796698800000,
+      "created_by": "maint-bot",
+      "created_at": 1796691480000,
+      "match": {
+        "class": "availability"
+      }
+    }
+  ],
+  "deliveries": [
+    {
+      "delivery_id": "d-1",
+      "monitor_id": "mon-eu",
+      "rule_id": "group-eu-1",
+      "action": "create",
+      "status": "delivered",
+      "local_ts": 1796688600000,
+      "completed_ts": 1796688660000
+    },
+    {
+      "delivery_id": "d-2",
+      "monitor_id": "mon-apac",
+      "rule_id": "group-apac-1",
+      "action": "create",
+      "status": "delivered",
+      "local_ts": 1796717400000,
+      "completed_ts": 1796717520000
+    },
+    {
+      "delivery_id": "d-3",
+      "monitor_id": "mon-apac",
+      "rule_id": "pt-i02-apac",
+      "action": "delete",
+      "status": "lost",
+      "local_ts": 1796727600000,
+      "completed_ts": null,
+      "detail": {
+        "reason": "connection reset"
+      }
+    },
+    {
+      "delivery_id": "d-4",
+      "monitor_id": "mon-apac",
+      "rule_id": "pt-i02-apac",
+      "action": "create",
+      "status": "delivered",
+      "local_ts": 1796718000000,
+      "completed_ts": 1796718300000
+    },
+    {
+      "delivery_id": "d-5",
+      "monitor_id": "mon-eu",
+      "rule_id": "pt-i01-2",
+      "action": "create",
+      "status": "delivered",
+      "local_ts": 1796691600000,
+      "completed_ts": 1796691660000
+    },
+    {
+      "delivery_id": "d-6",
+      "monitor_id": "mon-eu",
+      "rule_id": "pt-i01-1",
+      "action": "delete",
+      "status": "delivered",
+      "local_ts": 1796691600000,
+      "completed_ts": 1796691660000
+    },
+    {
+      "delivery_id": "d-7",
+      "monitor_id": "mon-eu",
+      "rule_id": "pt-i05-tail",
+      "action": "create",
+      "status": "pending",
+      "local_ts": 1796706000000,
+      "completed_ts": null
+    }
+  ],
+  "submissions": [
+    {
+      "submission_id": "sub-group-1",
+      "monitor_id": "mon-eu",
+      "rule_id": "group-eu-1",
+      "local_ts": 1796688600000,
+      "mode": "group_renewal",
+      "scope": "zone",
+      "zone": "eu-west",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "targets": [
+        "i-01",
+        "i-02",
+        "i-03",
+        "i-04"
+      ],
+      "period_ms": 18000000,
+      "intent": "cover the whole group in one window",
+      "author": "maint-bot",
+      "delivery_id": "d-1",
+      "notes": "renewed every 5 h without rechecking membership"
+    },
+    {
+      "submission_id": "sub-group-apac",
+      "monitor_id": "mon-apac",
+      "rule_id": "group-apac-1",
+      "local_ts": 1796717400000,
+      "mode": "group_renewal",
+      "scope": "zone",
+      "zone": "eu-west",
+      "names": [
+        "DerivedAlertOnSilencedInstance"
+      ],
+      "targets": [
+        "i-01",
+        "i-02",
+        "i-03",
+        "i-04"
+      ],
+      "period_ms": 18000000,
+      "intent": "mirror the group window on the APAC monitor",
+      "author": "maint-bot",
+      "delivery_id": "d-2"
+    },
+    {
+      "submission_id": "sub-pt-ok",
+      "monitor_id": "mon-eu",
+      "rule_id": "pt-i01-1",
+      "local_ts": 1796688900000,
+      "mode": "instance_pointwise",
+      "scope": "instance",
+      "targets": [
+        "i-01"
+      ],
+      "period_ms": 3600000,
+      "intent": "renew only i-01 while it is in maintenance",
+      "author": "maint-bot"
+    },
+    {
+      "submission_id": "sub-pt-open",
+      "monitor_id": "mon-eu",
+      "rule_id": "pt-i05-1",
+      "local_ts": 1796698800000,
+      "mode": "instance_pointwise",
+      "scope": "instance",
+      "targets": [
+        "i-05"
+      ],
+      "period_ms": 3600000,
+      "intent": "renew i-05 while progress keeps arriving",
+      "author": "maint-bot"
+    },
+    {
+      "submission_id": "sub-pt-stale",
+      "monitor_id": "mon-eu",
+      "rule_id": "pt-i04-stale",
+      "local_ts": 1796700600000,
+      "mode": "instance_pointwise",
+      "scope": "instance",
+      "targets": [
+        "i-04"
+      ],
+      "period_ms": 3600000,
+      "intent": "renew i-04 although its maintenance already ended",
+      "author": "maint-bot"
+    },
+    {
+      "submission_id": "sub-pt-gap",
+      "monitor_id": "mon-apac",
+      "rule_id": "pt-i02-long",
+      "local_ts": 1796724000000,
+      "mode": "instance_pointwise",
+      "scope": "instance",
+      "targets": [
+        "i-02"
+      ],
+      "period_ms": 7200000,
+      "intent": "use a 2 h renewal period",
+      "author": "maint-bot"
+    }
+  ],
+  "scenarios": {
+    "group_renewal": {
+      "label": "\u5168\u7ec4\u7eed\u7b7e\uff1a\u957f\u7a97\u53e3\u8986\u76d6\u6574\u7ec4",
+      "alerts": [
+        "a-der-03",
+        "a-gap-03",
+        "a-der-01"
+      ],
+      "submissions": [
+        "sub-group-1",
+        "sub-group-apac"
+      ],
+      "rules": [
+        "group-eu-1",
+        "group-apac-1"
+      ],
+      "expected": {
+        "outcomes": {
+          "a-der-03": "suppressed",
+          "a-gap-03": "not_suppressed"
+        },
+        "suppressions": [
+          {
+            "alert_id": "a-der-03",
+            "rule_id": "group-eu-1"
+          }
+        ],
+        "missed": [
+          {
+            "alert_id": "a-gap-03",
+            "reason": "fired inside a maintenance gap"
+          }
+        ]
+      },
+      "expected_rule_length_ms": 18000000,
+      "expected_findings": [
+        "maintenance_window_gap",
+        "group_renewal_overcovers",
+        "silence_exceeds_short_renewal",
+        "alert_not_suppressed"
+      ],
+      "forbidden_findings": [
+        "availability_alert_suppressed",
+        "pointwise_matches_maintenance"
+      ]
+    },
+    "pointwise_renewal": {
+      "label": "\u6309\u4ecd\u5728\u7ef4\u62a4\u7684\u5b9e\u4f8b\u7eed\u7b7e\uff1a\u77ed\u7a97\u53e3\u6309\u5b9e\u4f8b\u7eed\u7b7e",
+      "alerts": [
+        "a-der-01",
+        "a-residual-02",
+        "a-open-05"
+      ],
+      "submissions": [
+        "sub-pt-ok",
+        "sub-pt-open",
+        "sub-pt-stale"
+      ],
+      "rules": [
+        "pt-i01-2",
+        "pt-i05-1",
+        "pt-i05-2"
+      ],
+      "expected": {
+        "outcomes": {
+          "a-der-01": "suppressed"
+        },
+        "suppressions": [
+          {
+            "alert_id": "a-der-01",
+            "rule_id": "pt-i01-1"
+          }
+        ]
+      },
+      "expected_rule_length_ms": 3600000,
+      "forbidden_rule_length_ms": [
+        18000000,
+        21600000
+      ],
+      "expected_findings": [
+        "pointwise_matches_maintenance",
+        "pointwise_renewed_outside_maintenance",
+        "alert_suppressed_outside_maintenance"
+      ],
+      "forbidden_findings": [
+        "group_renewal_covers_group",
+        "availability_alert_suppressed"
+      ]
+    },
+    "main_service_protected": {
+      "label": "\u4e3b\u670d\u52a1\u53ef\u7528\u6027\u544a\u8b66\u5fc5\u987b\u4fdd\u7559",
+      "alerts": [
+        "a-avail-01",
+        "a-avail-02"
+      ],
+      "rules": [
+        "bad-avail-silence"
+      ],
+      "expected": {
+        "outcomes": {
+          "a-avail-01": "not_suppressed",
+          "a-avail-02": "not_suppressed"
+        }
+      },
+      "expected_findings": [
+        "availability_alert_protected"
+      ],
+      "forbidden_findings": [
+        "availability_alert_suppressed",
+        "alert_suppressed_outside_maintenance"
+      ]
+    },
+    "clock_and_delay": {
+      "label": "\u7ef4\u62a4\u5ef6\u65f6\u4e0e\u4e3b\u4ece\u76d1\u63a7\u65f6\u949f\u4e0d\u540c\u6b65",
+      "submissions": [
+        "sub-pt-gap"
+      ],
+      "instances": [
+        "i-02",
+        "i-03",
+        "i-05"
+      ],
+      "expected_findings": [
+        "maintenance_delay",
+        "clock_skew",
+        "clock_offset_ambiguity",
+        "maintenance_open_ended",
+        "boundary_uncertain"
+      ],
+      "forbidden_findings": [
+        "availability_alert_suppressed"
+      ]
+    },
+    "lost_revocation": {
+      "label": "\u64a4\u9500\u672a\u9001\u8fbe\u540c\u4e00\u7aef\u70b9",
+      "rules": [
+        "pt-i02-apac"
+      ],
+      "expected_findings": [
+        "lost_revocation",
+        "residual_silence"
+      ],
+      "forbidden_findings": []
+    }
+  }
+}
